@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Yusuf</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Yusuf's Portfolio</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="grades.html">Grade Converter</a>
+            <a href="staff.html">Staff</a>
+            <a href="temperature.html">Temperature</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>About Me</h2>
+
+        <img id="profile-pic" src="https://i.imgur.com/6VBx3io.png" alt="Profile Picture">
+
+        <p>Hi, my name is Yusuf. I am a software development student at Bow Valley College in Calgary, Alberta. I am passionate about building web applications and learning new technologies every day.</p>
+
+        <p>In my free time I enjoy working out, following tech trends, and creating educational content online. I believe in continuous learning and turning knowledge into real projects.</p>
+    </main>
+
+    <footer>
+        <p id="footer-text"></p>
+    </footer>
+
+    <script>
+        setTimeout(function() {
+            document.getElementById('profile-pic').style.display = 'block';
+        }, 10000);
+
+        const now = new Date();
+        document.getElementById('footer-text').textContent =
+            '© ' + now.getFullYear() + ' Yusuf. All rights reserved. ' + now.toDateString();
+    </script>
+
+</body>
+</html>

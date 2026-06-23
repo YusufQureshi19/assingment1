@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Yusuf's Portfolio</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="grades.html">Grade Converter</a>
+            <a href="staff.html">Staff</a>
+            <a href="temperature.html">Temperature</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Temperature Converter</h2>
+
+        <div class="converter-box">
+            <label for="temp-input">Enter Temperature:</label>
+            <input type="number" id="temp-input" placeholder="e.g. 100">
+
+            <label for="temp-select">Select Input Unit:</label>
+            <select id="temp-select">
+                <option value="celsius">Celsius</option>
+                <option value="fahrenheit">Fahrenheit</option>
+                <option value="kelvin">Kelvin</option>
+            </select>
+
+            <button onclick="convertTemperature()">Convert</button>
+
+            <p id="temp-result-1" style="margin-top: 20px; font-size: 1.1rem;"></p>
+            <p id="temp-result-2" style="font-size: 1.1rem;"></p>
+        </div>
+    </main>
+
+    <footer>
+        <p id="footer-text"></p>
+    </footer>
+
+    <script>
+        function convertTemperature() {
+            const input = parseFloat(document.getElementById('temp-input').value);
+            const unit = document.getElementById('temp-select').value;
+            const result1 = document.getElementById('temp-result-1');
+            const result2 = document.getElementById('temp-result-2');
+
+            if (isNaN(input)) {
+                result1.textContent = 'Please enter a valid number.';
+                result2.textContent = '';
+                return;
+            }
+
+            let celsius, fahrenheit, kelvin;
+
+            if (unit === 'celsius') {
+                celsius = input;
+                fahrenheit = (celsius * 9/5) + 32;
+                kelvin = celsius + 273.15;
+                result1.textContent = celsius + '°C = ' + fahrenheit.toFixed(2) + '°F';
+                result2.textContent = celsius + '°C = ' + kelvin.toFixed(2) + 'K';
+            }
+
+            if (unit === 'fahrenheit') {
+                fahrenheit = input;
+                celsius = (fahrenheit - 32) * 5/9;
+                kelvin = celsius + 273.15;
+                result1.textContent = fahrenheit + '°F = ' + celsius.toFixed(2) + '°C';
+                result2.textContent = fahrenheit + '°F = ' + kelvin.toFixed(2) + 'K';
+            }
+
+            if (unit === 'kelvin') {
+                kelvin = input;
+                celsius = kelvin - 273.15;
+                fahrenheit = (celsius * 9/5) + 32;
+                result1.textContent = kelvin + 'K = ' + celsius.toFixed(2) + '°C';
+                result2.textContent = kelvin + 'K = ' + fahrenheit.toFixed(2) + '°F';
+            }
+        }
+
+        const now = new Date();
+        document.getElementById('footer-text').textContent =
+            '© ' + now.getFullYear() + ' Yusuf. All rights reserved. ' + now.toDateString();
+    </script>
+
+</body>
+</html>

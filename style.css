@@ -1,0 +1,175 @@
+/* Global Reset & Base*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header & Navigation*/
+header {
+    background-color: #1a1a2e;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #e94560;
+    font-size: 1.5rem;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #e94560;
+}
+
+/*  Main Content*/
+main {
+    flex: 1;
+    padding: 40px 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+h2 {
+    color: #1a1a2e;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+/* Profile Picture */
+#profile-pic {
+    display: none;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #e94560;
+    margin: 20px 0;
+}
+
+/* Forms & Inputs */
+input, select {
+    padding: 10px 15px;
+    font-size: 1rem;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    margin: 8px 0;
+    width: 100%;
+    max-width: 400px;
+}
+
+button {
+    padding: 10px 25px;
+    background-color: #e94560;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #c73652;
+}
+
+/* Messages */
+#validation-message {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #e94560;
+}
+
+#grade-result {
+    margin-top: 10px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #1a1a2e;
+}
+
+/* Staff Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+th {
+    background-color: #1a1a2e;
+    color: white;
+    padding: 12px 15px;
+    text-align: left;
+    cursor: pointer;
+}
+
+th:hover {
+    background-color: #e94560;
+}
+
+td {
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tr:hover {
+    background-color: #f0f4ff;
+}
+
+/*Temperature Converter */
+.converter-box {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    max-width: 500px;
+}
+
+.converter-box label {
+    font-weight: bold;
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+/* Footer */
+footer {
+    background-color: #1a1a2e;
+    color: #aaa;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.85rem;
+}

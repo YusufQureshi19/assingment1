@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Yusuf's Portfolio</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="grades.html">Grade Converter</a>
+            <a href="staff.html">Staff</a>
+            <a href="temperature.html">Temperature</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Staff Directory</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th onclick="sortTable('name')">Name ↕</th>
+                    <th>Position</th>
+                    <th>Office</th>
+                    <th>Extn.</th>
+                    <th>Start Date</th>
+                    <th onclick="sortTable('salary')">Salary ↕</th>
+                </tr>
+            </thead>
+            <tbody id="staff-body"></tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p id="footer-text"></p>
+    </footer>
+
+    <script src="staff.txt"></script>
+    <script>
+        let sortDirection = { name: 'asc', salary: 'asc' };
+
+        function renderTable(data) {
+            const tbody = document.getElementById('staff-body');
+            tbody.innerHTML = '';
+            data.forEach(function(employee) {
+                const row = document.createElement('tr');
+                row.innerHTML =
+                    '<td>' + employee[0] + '</td>' +
+                    '<td>' + employee[1] + '</td>' +
+                    '<td>' + employee[2] + '</td>' +
+                    '<td>' + employee[3] + '</td>' +
+                    '<td>' + employee[4] + '</td>' +
+                    '<td>' + employee[5] + '</td>';
+                tbody.appendChild(row);
+            });
+        }
+
+        function sortTable(column) {
+            const sorted = [...dataSet];
+
+            if (column === 'name') {
+                sorted.sort(function(a, b) {
+                    return sortDirection.name === 'asc'
+                        ? a[0].localeCompare(b[0])
+                        : b[0].localeCompare(a[0]);
+                });
+                sortDirection.name = sortDirection.name === 'asc' ? 'desc' : 'asc';
+            }
+
+            if (column === 'salary') {
+                sorted.sort(function(a, b) {
+                    const salaryA = parseInt(a[5].replace(/[$,]/g, ''));
+                    const salaryB = parseInt(b[5].replace(/[$,]/g, ''));
+                    return sortDirection.salary === 'asc'
+                        ? salaryA - salaryB
+                        : salaryB - salaryA;
+                });
+                sortDirection.salary = sortDirection.salary === 'asc' ? 'desc' : 'asc';
+            }
+
+            renderTable(sorted);
+        }
+
+        renderTable(dataSet);
+
+        const now = new Date();
+        document.getElementById('footer-text').textContent =
+            '© ' + now.getFullYear() + ' Yusuf. All rights reserved. ' + now.toDateString();
+    </script>
+
+</body>
+</html>
